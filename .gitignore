@@ -47,3 +47,5 @@ website/i18n/*
 nbproject
 nbactions.xml
 nb-configuration.xml
+
+spark/spark-warehouse
