@@ -103,7 +103,7 @@ class Configuration(properties: Map[String, String]) extends Serializable {
     */
   def dive(prefix: String): Configuration = {
     new Configuration(properties.view
-      .filterKeys(_.startsWith(s"$prefix${Configuration.SEPARATOR}"))
+      .filterKeys(_.startsWith(s"${StringUtils.toLowerCase(prefix)}${Configuration.SEPARATOR}"))
       .map{case (k, v) => k.substring(prefix.length + 1) -> v}.toMap)
   }
 

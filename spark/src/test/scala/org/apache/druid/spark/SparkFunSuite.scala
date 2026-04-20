@@ -42,6 +42,7 @@ class SparkFunSuite extends AnyFunSuite with BeforeAndAfterEach {
     val config = Map(
       "spark.master" -> "local[*]",
       "spark.ui.enabled" -> "false",
+      "spark.sql.adaptive.enabled" -> "true",
       "spark.local.dir" -> FileUtils.createTempDir("spark-tests").getAbsolutePath,
       "spark.default.parallelism" -> "2",
       "spark.sql.shuffle.partitions" -> "2",

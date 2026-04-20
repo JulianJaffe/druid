@@ -251,16 +251,18 @@ object ShardSpecRegistry extends Logging {
             Array(SparkUtils.getSortOrderFromColumnName(properties(DruidConfigurationKeys.writerTimestampColumnKey)))
           )
       ),
-      "single" -> ((properties: Configuration) =>
+      "single" -> ((properties: Configuration) => {
+        logWarn(s"SingleDimShardSpec conf: $properties")
         new BuildingSingleDimensionShardSpec(
           0, // TODO: Do we need a different bucket id?
           properties.get(DruidConfigurationKeys.dimensionKey).orNull,
           properties.get(DruidConfigurationKeys.startKey).orNull,
           properties.get(DruidConfigurationKeys.endKey).orNull,
           0
-        ),
+        )
+      },
         (baseSpec: ShardSpec, partitionNum: Int, numPartitions: Int) => {
-          val spec = baseSpec.asInstanceOf[SingleDimensionShardSpec]
+          val spec = baseSpec.asInstanceOf[BuildingSingleDimensionShardSpec]
           new SingleDimensionShardSpec(
             spec.getDimension, spec.getStart, spec.getEnd, partitionNum, numPartitions
           )
@@ -297,7 +299,7 @@ object ShardSpecRegistry extends Logging {
         0
       ),
       (baseSpec: ShardSpec, partitionNum: Int, numPartitions: Int) => {
-        val spec = baseSpec.asInstanceOf[DimensionRangeShardSpec]
+        val spec = baseSpec.asInstanceOf[BuildingDimensionRangeShardSpec]
         new DimensionRangeShardSpec(
           spec.getDimensions, spec.getStartTuple, spec.getEndTuple, partitionNum, numPartitions
         )
